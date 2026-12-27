@@ -1,0 +1,77 @@
+:root {
+  color-scheme: light;
+  --paper:#fbfcff;
+  --surface:#f2f5ff;
+  --panel:#fff;
+  --raised:#f3f6ff;
+  --ink:#111932;
+  --muted:#4c5c77;
+  --accent:#364ed4;
+  --accent-hover:#293daf;
+  --accent-soft:#e3ebff;
+  --accent-edge:#819ef0;
+  --violet:#7338df;
+  --aqua:#007787;
+  --line:#dbe2f1;
+  --edge:#bfcae1;
+  --success:#087553;
+  --positive:#ddf7ed;
+  --warning:#995310;
+  --danger:#ba3835;
+  --shadow:#253e9114;
+  --aurora:#b5dfff80;
+  --haze:#cab9ff7a;
+  --glint:#66dff04a;
+  --grid:#5571be1a;
+  --trace:#8da9e4;
+  --signal:#285ce0;
+  --underlay:.14;
+  --beam:#7d8aff21;
+  --ring:#3051e0;
+}
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme:dark;
+    --paper:#080e22;
+    --surface:#0e1732;
+    --panel:#121e3b;
+    --raised:#192849;
+    --ink:#f3f6ff;
+    --muted:#b3c3e1;
+    --accent:#86bbff;
+    --accent-hover:#b6deff;
+    --accent-soft:#213563;
+    --accent-edge:#4e78cd;
+    --violet:#bc9cff;
+    --aqua:#64ebeb;
+    --line:#24365c;
+    --edge:#394f78;
+    --success:#5be4b5;
+    --positive:#123a39;
+    --warning:#ffc178;
+    --danger:#ff9a88;
+    --shadow:#02051555;
+    --aurora:#1549ac78;
+    --haze:#5529ae60;
+    --glint:#047f9f42;
+    --grid:#698aff1d;
+    --trace:#314e91;
+    --signal:#60c9ff;
+    --underlay:.62;
+    --beam:#58aaff21;
+    --ring:#88ddff;
+  }
+}
+::view-transition-old(root), ::view-transition-new(root) {animation-duration:.36s}
+.nav-options {display:flex;align-items:center;justify-self:end;gap:16px}
+.theme-toggle {
+  display:grid;place-items:center;width:42px;height:42px;border-radius:50%;
+  color:var(--ink);border:1px solid var(--edge);background:var(--panel);
+}
+.theme-toggle:hover {background:var(--accent-soft);color:var(--accent);border-color:var(--accent-edge)}
+.theme-toggle svg {transition:transform .45s cubic-bezier(.18,.86,.33,1.24)}
+.theme-toggle:hover svg {transform:rotate(24deg) scale(1.14)}
+@media(max-width:800px){.nav-options {margin-left:auto;gap:10px}.theme-toggle{width:38px;height:38px}}
+@media(max-width:410px){.nav-options {gap:6px}.nav-options .btn.outline {margin-right:6px;padding:0 8px;font-size:11px}.theme-toggle{width:34px;height:34px}}
+@media(max-width:350px){.nav-options .btn svg {display:none}}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}

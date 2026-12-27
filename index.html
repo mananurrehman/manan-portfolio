@@ -3,14 +3,36 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Manan ur Rehman | DevOps Engineer</title>
-    <meta name="description" content="Portfolio of Manan ur Rehman - DevOps Engineer specializing in CI/CD, Docker, AWS, and Jenkins" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Apply the saved preference before the first paint.
+      let theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      try {
+        const saved = localStorage.getItem("portfolio-theme");
+        if (saved === "light" || saved === "dark") theme = saved;
+      } catch {}
+      document.documentElement.dataset.theme = theme;
+    </script>
+    <link rel="preload" href="/node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <title>Manan ur Rehman | DevOps Engineer | Cloud &amp; CI/CD</title>
+    <meta name="description" content="Explore Manan ur Rehman’s DevOps work in Azure DevOps, CI/CD, Docker, Kubernetes and observability through interactive deployments and engineering case studies." />
+    <link rel="canonical" href="https://mananurrehman.vercel.app/" />
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content="Manan ur Rehman | DevOps Engineer" />
+    <meta property="og:description" content="From commit to cloud. Explore deployment automation, container recovery and monitoring in interactive case studies." />
+    <meta property="og:url" content="https://mananurrehman.vercel.app/" />
+    <meta property="og:image" content="https://mananurrehman.vercel.app/preview.png" />
+    <meta property="og:image:alt" content="Manan ur Rehman, DevOps Engineer. From commit to cloud." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"Person","name":"Manan ur Rehman","jobTitle":"DevOps Engineer","url":"https://mananurrehman.vercel.app/","sameAs":["https://github.com/mananurrehman","https://www.linkedin.com/in/mananurrehman/"],"knowsAbout":["CI/CD","Docker","Kubernetes","Linux","Azure DevOps","Observability"]}
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>Manan ur Rehman · DevOps Engineer in Islamabad, Pakistan. I automate cloud deployments with Azure DevOps, Docker, Linux, Bash and Python. <a href="/Manan-ur-Rehman-CV.pdf" download>Download CV</a> · <a href="mailto:mananurrehman@gmail.com">Email</a> · <a href="https://github.com/mananurrehman">GitHub</a></noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
