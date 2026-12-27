@@ -1,25 +1,19 @@
-import { PawPrint } from "lucide-react";
-import { projects } from "../data/portfolioData";
+import StudyCard from "./StudyCards";
+import { projects, workStudies } from "../data/portfolioData";
 import SectionHeading from "./SectionHeading";
-import { StudyCards } from "./StudyCards";
-import Pipeline from "./Pipeline";
+
+const [cluster, metrics, hotel, finance, links] = projects;
+const [browser, incident, azure] = workStudies;
+const studies = [cluster, incident, browser, hotel, metrics, finance, links, azure];
 
 export default function Projects() {
   return (
     <section className="wrap block" id="projects">
-      <SectionHeading tag="Portfolio" title="Selected projects" />
-      <StudyCards items={projects}>
-        <article className="project upcoming">
-          <div className="project-art"><PawPrint aria-hidden="true" /></div>
-          <div className="project-copy">
-            <span className="category">In progress</span>
-            <h3>Spring PetClinic</h3>
-            <p>I'm working on a deployment for the PetClinic application, with an Angular frontend, a Spring Boot API and PostgreSQL.</p>
-            <div className="tags"><span>Angular</span><span>Spring Boot</span><span>PostgreSQL</span></div>
-          </div>
-        </article>
-      </StudyCards>
-      <Pipeline />
+      <SectionHeading tag="Project archive" title="Engineering case studies"/>
+      {studies.map((study,i)=>(
+        <StudyCard key={study.title} study={study} index={i} professional={workStudies.includes(study)} />
+      ))}
+      <p className="upcoming"><code>In progress</code> Spring PetClinic · Angular, Spring Boot and PostgreSQL</p>
     </section>
   );
 }

@@ -1,0 +1,174 @@
+/* The workstation stays dark in both palettes, like an actual terminal. */
+#home {
+  background:
+    radial-gradient(ellipse 47% 70% at 78% 38%,var(--aurora),transparent),
+    radial-gradient(ellipse 38% 50% at 61% 77%,var(--haze),transparent),
+    radial-gradient(ellipse 37% 72% at 101% 83%,var(--glint),transparent);
+}
+#home::before,#home::after {
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+}
+#home::before {
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:52px 52px;
+  mask-image:radial-gradient(ellipse 55% 65% at 75% 36%,black 18%,transparent);
+  animation:pan-grid 32s linear infinite;
+}
+#home::after {
+  background:radial-gradient(360px circle at var(--px,70%) var(--py,45%),var(--beam),transparent);
+  opacity:0;transition:opacity .45s;
+}
+#home.tracking::after {opacity:1}
+.hero h1 span {
+  width:fit-content;max-width:100%;
+  padding-right:.06em;
+  background:linear-gradient(108deg,var(--violet),var(--accent) 45%,var(--aqua));
+  background-clip:text;color:transparent;
+}
+@media(forced-colors:active){.hero h1 span{color:CanvasText}}
+.available {
+  border:1px solid color-mix(in srgb,var(--success) 24%,transparent);
+  background:color-mix(in srgb,var(--positive) 60%,transparent);
+  padding:7px 14px 7px 9px;
+  border-radius:20px;
+}
+.available::before {background:#14b981;animation:heartbeat 2.6s ease-out infinite}
+.brand img {transition:transform .45s}
+.brand:hover img {transform:rotate(-12deg)}
+.navbar.scrolled {box-shadow:0 5px 24px var(--shadow)}
+nav a::before {content:"";position:absolute;bottom:-10px;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--violet),var(--accent));transform-origin:left;transform:scaleX(0);transition:transform .24s}
+nav a:hover::before {transform:scaleX(1)}
+.live-demo {width:110%;position:relative;min-width:0;--core:#6c8fff}
+.live-demo[data-phase="1"] {--core:#9c7af8}
+.live-demo[data-phase="2"] {--core:#28cdf1}
+.workstation {--accent:#87ccff;--success:#6ff2c4;--core:#6992ff}
+.live-demo .workstation {
+  --core:inherit;
+  width:100%;transform:perspective(1200px) rotateX(calc(var(--dy,0) * -4deg)) rotateY(calc(var(--dx,0) * 6deg));
+  transition:transform .55s cubic-bezier(.18,.7,.32,1);
+}
+.live-demo .workstation path {transition:fill .65s}
+.live-demo .commit {animation:levitate 4.6s ease-in-out infinite}
+.live-demo .packet {animation-duration:3.8s}
+.live-demo .commit .cube-glyph {animation:glyph-in .55s cubic-bezier(.15,1,.38,1.4);transform-origin:25px 25px}
+.terminal-run .command {animation:type-command 1s steps(32,end) both}
+.terminal-run .output {animation:log-in .42s .98s both}
+.terminal-run .result {animation:log-in .44s both}
+.terminal-run .result-0 {animation-delay:1.55s}
+.terminal-run .result-1 {animation-delay:2.15s}
+.terminal-run .caret {animation:blink .95s 2.6s steps(2) infinite}
+.terminal-run .health-trace {stroke-dasharray:1;animation:readout 1.5s 2.4s ease-out both}
+.live-controls {
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  width:max-content;max-width:100%;margin:-4px auto 0;
+  border:1px solid var(--edge);background:color-mix(in srgb,var(--panel) 90%,transparent);
+  border-radius:14px;padding:5px;box-shadow:0 8px 32px var(--shadow);position:relative;
+}
+.live-controls button {
+  display:flex;align-items:center;justify-content:center;gap:7px;color:var(--muted);
+  min-height:37px;padding:0 14px;font-size:14px;font-weight:550;border-radius:9px;position:relative;overflow:hidden;
+}
+.live-controls button:hover {color:var(--accent);background:var(--surface)}
+.live-controls [aria-pressed=true] {color:var(--accent-hover);background:var(--accent-soft)}
+.phase-progress {
+  position:absolute;inset:auto 0 0;height:2px;background:linear-gradient(90deg,#395fe5,#7d50ee);
+  transform-origin:left;animation:progress 5.2s linear forwards;
+}
+.live-controls .pause-demo {padding:0;width:34px;min-height:34px;border-radius:50%}
+#home .paused *,#home.asleep *,#home.asleep::before,.asleep .available::before,
+.contact .packet {animation-play-state:paused}
+/* A paused stage remains readable when selected directly. */
+#home [data-result=true] .terminal-run *,#home [data-result=true] .cube-glyph {animation:none}
+.journey-start {height:104px;gap:32px}
+.journey-start>a,.journey-start>button {flex:none}
+.journey-start>a svg {animation:bounce 2.3s ease-in-out infinite}
+.toolbelt {
+  display:flex;overflow:hidden;flex:auto;min-width:0;
+  mask-image:linear-gradient(90deg,transparent,black 8%,black 92%,transparent);
+}
+.toolbelt ul {
+  flex:none;display:flex;align-items:center;gap:48px;
+  padding:8px 48px 8px 0;list-style:none;animation:tools-roll 37s linear infinite;
+}
+.toolbelt li {display:flex;align-items:center;gap:9px;font-size:16px;font-weight:570;letter-spacing:-.03em;color:var(--muted)}
+.toolbelt li:first-child img,.toolbelt li:nth-child(5) img {width:36px;height:36px}
+[data-theme=dark] .toolbelt li:nth-child(5) img {filter:brightness(0) invert(1)}
+.toolbelt:hover ul {animation-play-state:paused}
+.toolbelt li img {transition:transform .28s}
+.toolbelt li:hover img {transform:scale(1.13)}
+.toolbelt li:hover {color:var(--ink)}
+.compact #home::before,.compact .available::before {animation:none}
+.compact .toolbelt {overflow:auto;scrollbar-width:thin}
+.compact .toolbelt ul {gap:25px;padding-inline:25px}
+.compact .toolbelt ul[aria-hidden=true] {display:none}
+
+/* Pointer feedback is localized. No custom cursor or touch interception. */
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  :is(.btn,.socials a,.study summary,.skill-grid article,.cloud-path li,.workload,.stage-detail) {
+    position:relative;isolation:isolate;
+  }
+  :is(.btn,.study summary,.skill-grid article,.cloud-path li,.workload,.stage-detail)::after {
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:radial-gradient(260px circle at var(--px,50%) var(--py,50%),var(--beam),transparent);
+    z-index:-1;opacity:0;transition:opacity .3s;
+  }
+  .btn::after {background:radial-gradient(80px circle at var(--px,50%) var(--py,50%),#b6d8ff4d,transparent)}
+  .tracking:not(#home)::after {opacity:1}
+  .btn,.socials a {transition:transform .28s,box-shadow .25s,color .2s,border-color .2s}
+  .btn.tracking,.socials a.tracking {transform:translate(calc(var(--dx)*3px),calc(var(--dy)*3px - 2px))}
+  .btn:hover svg {transform:translateY(2px)}
+  .socials a:hover svg {transform:scale(1.12)}
+  .study summary span,.socials svg,.study summary svg,.stage-icon,.skill-grid h3,.job h3,.layer-list button,.cloud-path li,.workload {transition:transform .3s,border-color .3s,box-shadow .3s,color .3s}
+  .study summary:hover span,.skill-grid article:hover h3,.job:hover h3,.layer-list button:hover {transform:translateX(6px);color:var(--accent)}
+  .study summary:hover svg {transform:rotate(45deg)}
+  .study[open] summary:hover svg {transform:rotate(135deg)}
+  .stages button:hover .stage-icon {transform:translateY(-5px);border-color:var(--accent-edge)}
+  .cloud-path li.tracking,.workload.tracking {border-color:var(--accent-edge);box-shadow:0 12px 32px var(--shadow)}
+}
+.panel,.stage-detail {box-shadow:0 14px 50px var(--shadow)}
+.study[open] .study-body {animation:log-in .36s}
+.incident .metrics svg path:not([stroke]) {animation:trace-in 1.7s both}
+@keyframes progress {from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes pan-grid {to{background-position:52px 52px}}
+@keyframes tools-roll {to{transform:translateX(-100%)}}
+@keyframes blink {0%,100%{opacity:1}50%{opacity:.2}}
+@keyframes heartbeat {0%{box-shadow:0 0 0 0 #14b98166}75%,100%{box-shadow:0 0 0 7px #14b98100}}
+@keyframes bounce {50%{transform:translateY(4px)}}
+@keyframes type-command {from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes log-in {from{opacity:0;transform:translateY(7px)}}
+@keyframes readout {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes trace-in {from{stroke-dasharray:0 900}to{stroke-dasharray:900 0}}
+@keyframes glyph-in {from{opacity:0;transform:rotate(-22deg) scale(.5)}}
+
+@media(max-width:1150px){
+  .journey-start {gap:20px}
+  .live-controls button {font-size:13px;padding-inline:10px}
+  .toolbelt ul {gap:32px;padding-right:32px}
+}
+@media(max-width:960px){
+  .nav-options {gap:10px}
+  .live-controls {gap:0}
+  .live-controls button {font-size:12px;gap:5px}
+  .journey-start>a,.journey-start>button {font-size:12px;letter-spacing:0}
+}
+@media(max-width:800px){
+  .hero h1 span {margin:auto}
+  .live-demo {width:min(100%,480px);margin:auto}
+  .live-controls {margin-top:-12px}
+  .journey-start {margin-top:24px}
+  #home::before {mask-image:radial-gradient(ellipse 90% 55% at 50% 70%,black,transparent)}
+  .journey-start {flex-wrap:wrap;justify-content:space-between;height:auto;gap:0 12px;padding-block:4px 10px}
+  .toolbelt {flex-basis:100%;order:3}
+  .toolbelt li {font-size:14px}
+  .toolbelt li img {max-width:26px;max-height:26px}
+}
+@media(max-width:480px){
+  .live-controls button {padding:0 8px;min-height:34px;font-size:12px}
+  .live-controls .pause-demo {width:30px}
+  .live-controls button svg {width:14px}
+  .journey-start>a,.journey-start>button {font-size:11px}
+}
+@media(max-width:370px){.live-controls button{padding-inline:6px}.live-controls button:not(.pause-demo) svg {display:none}}
+@media(prefers-reduced-motion:reduce){
+  #home::before,.available::before,.toolbelt ul,.live-demo * {animation:none!important}
+}

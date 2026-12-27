@@ -1,0 +1,149 @@
+.chapter {height:220svh;position:relative;border-block:1px solid var(--line);background:var(--surface)}
+.sticky {position:sticky;top:var(--nav);min-height:calc(100svh - var(--nav));display:flex;flex-direction:column;justify-content:center;padding-block:40px}
+.sticky>p {margin-top:15px}
+.next {display:inline-flex;align-self:flex-start;margin-top:28px;padding:6px 0}
+.stages {position:relative;display:grid;grid-template-columns:repeat(7,1fr);margin:52px 0 36px}
+.stages button {position:relative;display:flex;flex-direction:column;gap:16px;align-items:center;color:var(--muted);font-size:15px;line-height:1.35;padding-inline:6px}
+.stage-icon {width:58px;height:58px;display:grid;place-items:center;border:1px solid var(--edge);border-radius:14px;background:var(--panel);transition:background .35s,box-shadow .35s}
+.stages button+button::before {content:"";position:absolute;top:29px;right:calc(50% + 29px);width:calc(100% - 58px);height:2px;background:var(--edge)}
+.stages button[aria-pressed=true]::before,.stages .passed::before {background:var(--accent)!important}
+.stages button[aria-pressed=true],.stages button:hover {color:var(--accent)}
+.stages [aria-pressed=true] .stage-icon {color:white;background:#4059d9;box-shadow:0 5px 24px #466efb42}
+.stages .passed .stage-icon {border-color:var(--success);color:var(--success);background:var(--positive)}
+.stage-detail,.panel {background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.stage-detail {display:grid;grid-template-columns:1fr 1.4fr auto;gap:32px;align-items:center;min-height:186px;padding:32px}
+.stage-detail h3 {margin:8px 0}
+.stage-detail small {font:13px/1.5 var(--mono);color:var(--muted)}
+.docker {background:var(--paper);border-top:0;height:255svh}
+.compact .chapter {height:auto}
+.compact .sticky {position:relative;top:auto;min-height:0;padding-block:72px}
+.compact * {transition:none!important;animation:none!important}
+.compact .commit-origin {transform:none!important}
+.lab,.incident {display:grid;grid-template-columns:1.3fr 1fr;margin-top:36px}
+.diagram,.metrics {background:radial-gradient(var(--line) 1px,transparent 1px) 0 0/17px 17px,var(--surface);display:flex;flex-direction:column;justify-content:center;border-radius:14px}
+.diagram,.controls,.incident>div {padding:clamp(22px,3vw,48px)}
+.ingress,.workload,.counter button,.cloud-path li {border:1px solid var(--edge);background:var(--raised);border-radius:8px}
+.ingress,.workload,.workload strong,.workload b,.counter,.cloud-path li {display:flex;align-items:center;justify-content:center;gap:10px}
+.ingress {align-self:center;padding:14px 26px;color:var(--accent);font:15px var(--mono)}
+.branches {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;position:relative;margin-top:30px}
+.branches::before {content:"";width:calc(50% + 9px);position:absolute;top:0;left:calc(25% - 4.5px);height:12px;border:1px solid var(--accent-edge);border-bottom:0}
+.branches::after {content:"";position:absolute;top:-30px;left:50%;border-left:1px solid var(--accent-edge);height:30px}
+.branches>div {text-align:center;padding-top:14px}
+.branches>div>svg {color:var(--accent);margin:7px auto;display:block}
+.workload {flex-direction:column;font-size:15px;gap:6px;padding:16px 6px}
+.branches code {display:block;margin-bottom:8px}
+.workload span,.workload small {font:12px/1.5 var(--mono);color:var(--muted)}
+.workload b {font-size:14px;font-weight:500;color:var(--success)}
+.pods {display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.pods span {font-size:11px;color:var(--accent-hover);background:var(--accent-soft);padding:4px}
+.disk {border-color:var(--accent-edge);background:var(--accent-soft)}
+.mount {height:26px;width:2px;background:var(--accent);margin:auto}
+.mount.detached {background:none;border-left:2px dashed var(--warning)}
+.phase1,.phase2,.phase3 {border-style:dashed;border-color:var(--warning)}
+.phase1 b,.phase2 b,.phase3 b {color:var(--warning)}
+.counter {justify-content:flex-start;margin:18px 0;gap:18px}
+.counter button {width:40px;height:40px;display:grid;place-items:center}
+.counter output {font:14px var(--mono)}
+.controls .btn {width:100%;font-size:14px;padding-inline:8px}
+.fault {color:var(--warning);border-color:var(--warning)}
+.reset {color:var(--muted)}
+.terminal {background:var(--paper);padding:18px;font:12px/1.65 var(--mono);color:var(--muted);border-radius:8px;min-height:165px}
+.controls summary {font-size:16px}
+.controls summary::after {content:"+"}
+.controls details[open] summary::after {content:"−"}
+.controls p {font-size:15px;padding-bottom:16px}
+.repo {display:inline-block;margin-top:18px}
+.cloud-path {display:grid;grid-template-columns:repeat(4,1fr);gap:48px;padding:0;list-style:none;margin:32px 0 0}
+.cloud-path li {position:relative;flex-direction:column;min-height:122px;text-align:center;animation:appear .4s both}
+.cloud-path li:nth-child(2) {animation-delay:.08s}
+.cloud-path li:nth-child(3) {animation-delay:.16s}
+.cloud-path li:nth-child(4) {animation-delay:.24s}
+.cloud-path svg,.metrics,.incident h3 svg {color:var(--accent)}
+.cloud-path li+li::before {content:"→";position:absolute;left:-34px;top:42%;color:var(--accent)}
+@keyframes appear {from{opacity:0;transform:translateY(6px)}}
+.metrics svg {width:100%}
+.data-path {font:13px/1.7 var(--mono);margin-top:24px;color:var(--muted)}
+.data-path b {color:var(--success)}
+.data-path .broken {color:var(--danger)}
+.incident p {margin-block:14px}
+.incident code {display:block;min-height:58px;line-height:1.6}
+.incident h3 {display:flex;gap:8px}
+.incident .btn {margin-top:10px}
+@media(max-width:960px){
+ .stage-detail {grid-template-columns:1fr 1fr;gap:16px;padding:22px}
+ .stage-detail .btn {justify-self:start}
+ .stages button {font-size:13px}
+ .lab,.incident {grid-template-columns:1fr}
+ .controls,.metrics {min-width:0}
+}
+@media(max-width:800px),(max-height:760px) {
+ .chapter {height:auto}
+ .sticky {position:relative;top:auto;min-height:0;padding-block:60px}
+}
+@media(max-width:800px){
+ .cloud-path {gap:30px}
+ .cloud-path li {font-size:14px}
+ .cloud-path li+li::before {left:-23px}
+ .stages {grid-template-columns:repeat(4,1fr);gap:20px 0;margin:32px 0}
+ .stages button+button::before {display:none}
+ .stage-icon {width:44px;height:44px}
+ .stages button {gap:10px;font-size:12px}
+}
+@media(max-width:580px){
+ .cloud-path,.stage-detail {grid-template-columns:1fr}
+ .cloud-path li {min-height:70px;flex-direction:row}
+ .cloud-path li+li::before {left:49%;top:-26px;transform:rotate(90deg)}
+ .diagram {padding:24px 10px}
+ .workload,.workload b {font-size:12px}
+ .workload span,.workload small {font-size:10px}
+ .branches {gap:8px}
+ .stage-detail .btn {min-height:42px}
+ .stages button {font-size:11px;padding-inline:0;overflow-wrap:anywhere}
+ .incident .btn {font-size:14px;padding-inline:14px}
+}
+@media(prefers-reduced-motion:reduce){
+ :root {scroll-behavior:auto}
+ *,*::before,*::after {transition:none!important;animation:none!important}
+}
+.door b,.door i {backface-visibility:hidden}
+.dock .slab.selected {background:#76ccff;color:#0c1840}
+.dock .slab.selected::before {background:#3268bf}
+.traveler {position:absolute;top:22px;width:14px;height:14px;border:2px solid #d9f3ff;background:#387af7;box-shadow:0 0 16px #587fff66;transform:translateX(-50%) rotate(45deg);z-index:2;pointer-events:none}
+.stages button[aria-pressed=true] .stage-icon {transition:background .2s,box-shadow .2s}
+@media(min-width:801px) and (max-height:849px) {
+  .sticky {padding-block:22px}
+  .dock {height:400px}
+  .perspective {scale:.8}
+  .layer-list button {padding:8px 0}
+  .next {margin-top:14px}
+}
+@media(max-width:800px) {
+  .traveler {display:none}
+  .perspective {translate:0 5px}
+  .dock .mono {bottom:-10px}
+}
+@media(max-width:600px) {
+  .sticky>h2 {font-size:32px}
+  .metrics {padding:18px}
+}
+@media(min-width:961px) and (min-height:615px) and (max-height:760px) {
+  .chapter {height:235svh}
+  .chapter .sticky {position:sticky;top:var(--nav);padding:12px 0;min-height:calc(100svh - var(--nav))}
+  .chapter h2 {font-size:38px}
+  .stages {margin:24px 0}
+  .stage-detail {min-height:148px;padding:20px}
+  .dock {height:352px}
+  .perspective {scale:.68}
+  .exploded {margin-top:10px}
+  .layer-list {margin-top:8px}
+  .layer-list button {padding-block:6px}
+}
+@media(max-width:600px) {
+  .hero {padding-top:40px}
+  .intro p {min-height:77px}
+  .hero h1 {line-height:1.1}
+  .workstation {aspect-ratio:760/600}
+}
+@media(prefers-reduced-motion:reduce) {
+  .traveler {display:none}
+}

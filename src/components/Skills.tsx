@@ -24,6 +24,10 @@ export default function Skills() {
             </article>
           ))}
         </div>
+        <div className="skill-links">
+          {active===0 && <><a href="#cloud">Azure deployments ↗</a><a href="#monitoring">Grafana incident ↗</a></>}
+          {active===1 && <><a href="#kubernetes">Kubernetes recovery ↗</a><a href="#pipeline">CI/CD walkthrough ↗</a></>}
+        </div>
         <details>
           <summary>Development background & other tools <ChevronDown size={20}/></summary>
           {additionalSkills.map(([label, description]) => (

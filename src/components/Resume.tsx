@@ -1,13 +1,17 @@
 import { ArrowLeft, Printer } from "lucide-react";
 import { personalInfo as me, education, projects, certifications } from "../data/portfolioData";
 import { Timeline } from "./Experience";
+import ThemeButton from "./ThemeButton";
+import { CV } from "./Navbar";
 
 export default function Resume() {
   return (
     <main className="resume">
       <div className="resume-actions">
         <a href="./" className="btn outline"><ArrowLeft size={16}/>Portfolio</a>
-        <button className="btn dark" onClick={() => window.print()}><Printer size={16}/>Print / Save PDF</button>
+        <ThemeButton/>
+        <CV outline/>
+        <button className="btn dark" onClick={() => window.print()}><Printer size={16}/>Print profile</button>
       </div>
       <h1>{me.name}</h1>
       <p className="role">{me.title}</p>

@@ -1,6 +1,7 @@
 export const personalInfo = {
   name: "Manan ur Rehman",
   title: "DevOps Engineer",
+  cvUrl: "/Manan-ur-Rehman-CV.pdf",
   email: "mananurrehman@gmail.com",
   phone: "+92 303 0083727",
   location: "Islamabad, Pakistan",
@@ -15,12 +16,13 @@ export const experience = [
     company: "TestRunner Inc.",
     role: "DevOps Engineer",
     dates: "May 2026 – Present",
-    location: "Remote",
+    location: "Remote · US-based company",
     highlights: [
-      "Build and maintain multi-stage Azure DevOps pipelines to deploy, verify and tear down services on Linux VMs.",
+      "Maintain multi-stage Azure DevOps pipelines for deployment and teardown on Azure Linux VMs.",
       "Package application components and browser testing environments in Docker for the QA team.",
-      "Write Bash and Python utilities for deployment, service checks and troubleshooting.",
-      "Diagnose Linux, Docker and SSH failures and support distributed performance testing, monitoring and team onboarding.",
+      "Automate deployments and service checks in Bash and Python, including Salesforce workflows.",
+      "Troubleshoot Linux, Docker and SSH issues and document deployment procedures.",
+      "Support distributed performance testing and monitor results in Grafana and InfluxDB.",
     ],
   },
   {
@@ -40,7 +42,7 @@ export const skills = [
   {
     label: "Professional experience",
     groups: [
-      ["CI/CD & version control", "Azure DevOps, multi-stage YAML pipelines, Jenkins, SSH service connections, deployment checks and teardown automation. Git, GitHub, webhooks and branch protection."],
+      ["CI/CD & version control", "Azure DevOps, multi-stage YAML pipelines, SSH service connections, deployment checks and teardown automation. Git, GitHub, webhooks and branch protection."],
       ["Containers & Linux", "Docker, Compose, multi-stage builds, registries, health checks, networks and volumes. Ubuntu on Azure VMs, SSH, permissions, cron, services and logs."],
       ["Scripting & automation", "Bash and Python scripts for deployments, error handling, service checks, REST API calls and database operations. YAML and JSON configuration."],
       ["Testing & observability", "Playwright with Chromium and Chrome, noVNC, Xvfb and Openbox. Distributed test agents, InfluxDB metrics and Grafana dashboards."],
@@ -53,7 +55,7 @@ export const skills = [
     groups: [
       ["Kubernetes & Minikube", "Deployments, StatefulSets, Services, Ingress, namespaces, ConfigMaps, Secrets, persistent volumes, init containers, probes, resource limits and manual scaling."],
       ["Cloud & networking", "AWS EC2, IAM, VPCs, subnets, route tables, gateways and security groups. Oracle Cloud VMs, TCP/IP, DNS, TLS, firewalls and SSH tunnels."],
-      ["Delivery & web serving", "GitHub Actions workflow chaining, test gates, registry publishing and SSH deployments. Nginx reverse proxies, frontend hosting and API routing."],
+      ["Delivery & web serving", "Jenkins pipelines, GitHub Actions workflow chaining, test gates, registry publishing and SSH deployments. Nginx reverse proxies, frontend hosting and API routing."],
       ["Monitoring", "Prometheus scrape targets, Grafana dashboards, host metrics with Node Exporter and container metrics with cAdvisor."],
       ["DevSecOps", "SonarQube, Trivy, OWASP Dependency-Check, Bandit, Gitleaks, Hadolint, pip-audit, Flake8 and pytest. Security gates and vulnerability remediation."],
       ["Databases", "PostgreSQL and MySQL, schema design, SQL, persistent storage, database connections and troubleshooting writes and logs."],
@@ -71,7 +73,7 @@ export const skills = [
 
 export const additionalSkills = [
   ["Languages", "Python, Bash, SQL, Java, C++, JavaScript and introductory TypeScript."],
-  ["Web applications", "Flask, Node.js, Express, SQLAlchemy, Alembic, REST APIs, React, HTML, CSS, Tailwind CSS, Jinja2 and Chart.js."],
+  ["Web applications", "Flask, FastAPI, Node.js, Express, SQLAlchemy, Alembic, REST APIs, React, HTML, CSS, Tailwind CSS, Jinja2 and Chart.js."],
   ["Other tools", "Claude Code and AI-assisted development workflows. Earlier work with WordPress, Elementor, GoHighLevel and introductory Flutter."],
 ];
 
@@ -85,7 +87,6 @@ export interface CaseStudy {
   result: string;
   tech: string[];
   github?: string;
-  art?: "cluster" | "metrics" | "hotel" | "finance" | "links";
 }
 
 export const workStudies: CaseStudy[] = [
@@ -106,11 +107,11 @@ export const workStudies: CaseStudy[] = [
     category: "Observability",
     title: "Distributed performance monitoring",
     summary: "I restored live performance metrics from remote test agents.",
-    challenge: "After test execution moved to remote agents, performance metrics stopped reaching the dashboard.",
-    architecture: ["Controller", "Docker agents", "InfluxDB", "Grafana"],
+    challenge: "The tests passed, but remote Playwright agents sent metrics to localhost, leaving a gap in Grafana.",
+    architecture: ["Playwright agents", "SSH tunnel + relay", "InfluxDB", "Grafana"],
     implementation: [
       "Separated test orchestration from the remote containers running the workload.",
-      "Used Bash and SSH to trace connectivity between the agents and the metrics database, then corrected the connection issue.",
+      "Used Bash and SSH to trace connectivity between the agents and the metrics database, then routed the metrics through a private SSH tunnel and relay.",
     ],
     result: "I verified that the remote agents were sending metrics to InfluxDB and that Grafana displayed them during a live test.",
     tech: ["Docker", "Linux", "Bash", "SSH", "Grafana", "InfluxDB"],
@@ -132,13 +133,12 @@ export const workStudies: CaseStudy[] = [
 
 export const projects: CaseStudy[] = [
   {
-    art: "cluster",
-    title: "Three-tier app on Kubernetes",
+    title: "Three-tier Kubernetes application",
     category: "Deployment & recovery",
     summary: "I scaled the API and verified that PostgreSQL records survived the deletion of the database pod.",
     github: personalInfo.github + "/3-tier-k8s-app",
     challenge: "The frontend, API and database needed independent deployments. Scaling the API or replacing the database pod had to preserve application data.",
-    architecture: ["Ingress", "React + Nginx", "Express API", "PostgreSQL"],
+    architecture: ["NGINX Ingress", "/ → React · Nginx", "/api → Express", "PostgreSQL · 1Gi PVC"],
     implementation: [
       "Deployed separate frontend, API and database workloads on Minikube. Configured Services and Ingress routing for web and API traffic.",
       "Added startup dependencies, health probes, resource requests and limits. Used a StatefulSet and a persistent volume claim for PostgreSQL.",
@@ -148,8 +148,7 @@ export const projects: CaseStudy[] = [
     tech: ["Kubernetes", "Minikube", "Docker", "Docker Compose", "React", "Nginx", "Node.js", "Express", "PostgreSQL", "YAML"],
   },
   {
-    art: "metrics",
-    title: "Container monitoring",
+    title: "Container monitoring & observability",
     category: "Observability on Oracle Cloud",
     summary: "I built dashboards for Linux host and container metrics, then traced missing data to storage and access issues.",
     challenge: "I needed to distinguish host resource usage from individual container activity on an Ubuntu VM.",
@@ -163,7 +162,6 @@ export const projects: CaseStudy[] = [
     tech: ["Prometheus", "Grafana", "cAdvisor", "Node Exporter", "Docker Compose", "Ubuntu", "Oracle Cloud"],
   },
   {
-    art: "hotel",
     title: "QuickStay",
     category: "Hotel booking platform",
     summary: "I added automated tests and security checks before deploying a Flask booking platform to AWS EC2.",
@@ -179,7 +177,6 @@ export const projects: CaseStudy[] = [
     tech: ["Jenkins", "AWS EC2", "Docker Compose", "GitHub Actions", "Docker", "Flask", "PostgreSQL", "Tailwind CSS", "SonarQube", "Trivy", "OWASP Dependency-Check"],
   },
   {
-    art: "finance",
     title: "Finvestigate",
     category: "Personal finance tracker",
     summary: "I automated image scanning and SSH deployments for a multi-user finance tracker, with separate Azure pipelines for deployment and teardown.",
@@ -195,9 +192,8 @@ export const projects: CaseStudy[] = [
     tech: ["GitHub Actions", "Azure DevOps", "Docker", "Oracle Cloud", "Docker Compose", "Python", "Flask", "SQLAlchemy", "PostgreSQL", "Jinja2", "Tailwind CSS", "Chart.js"],
   },
   {
-    art: "links",
-    title: "Bitly Clone",
-    category: "URL shortener",
+    title: "URL shortener",
+    category: "Bitly Clone",
     summary: "I packaged a URL shortener and its database with Docker Compose and automated releases with Jenkins.",
     github: personalInfo.github + "/bitly_clone",
     challenge: "Users needed short links and private click analytics. The application and database needed to start reliably together.",

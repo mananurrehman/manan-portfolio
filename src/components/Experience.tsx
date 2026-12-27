@@ -1,6 +1,6 @@
-import { experience, workStudies } from "../data/portfolioData";
+import { experience } from "../data/portfolioData";
 import SectionHeading from "./SectionHeading";
-import { StudyCards } from "./StudyCards";
+
 
 export function Timeline() {
   return (
@@ -27,8 +27,6 @@ export default function Experience() {
     <section id="experience" className="wrap block">
       <SectionHeading tag="Career" title="Professional experience" />
       <Timeline />
-      <h3 className="subheading">Workplace case studies</h3>
-      <StudyCards items={workStudies} />
     </section>
   );
 }
