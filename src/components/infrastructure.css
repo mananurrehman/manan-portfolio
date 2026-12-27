@@ -1,0 +1,41 @@
+.infrastructure {
+  position: relative;
+  width: 107%;
+  isolation: isolate;
+}
+.infrastructure::before {
+  position: absolute;
+  content: "";
+  inset: -8% -12%;
+  z-index: -1;
+  background-image: radial-gradient(#a7adb7 0.8px, transparent 1px);
+  background-size: 17px 17px;
+  opacity: .55;
+  mask-image: radial-gradient(ellipse closest-side, #000 48%, transparent 100%);
+}
+.infrastructure > svg { display: block; width: 100% }
+.motion {
+  position: absolute;
+  bottom: 3%;
+  right: 5%;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: var(--muted);
+  background: #ffffffcc;
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+}
+.motion:hover { border-color: var(--ink); color: var(--ink) }
+.floating { animation: hover-node 4.8s ease-in-out infinite }
+.kube { animation-duration: 5.4s }
+.flow { stroke-dasharray: 26 15 3 105; animation: transfer 2.8s linear infinite }
+.led { animation: activity 1.8s steps(2) infinite }
+.led:nth-child(odd) { animation-delay: -.85s }
+.box:last-child { animation: load-box 4.8s ease-in-out infinite }
+.paused * { animation-play-state: paused !important }
+@keyframes load-box { 0%, 40%, 70%, 100% { transform: translateY(0) } 55% { transform: translateY(-6px) } }
+@keyframes transfer { to { stroke-dashoffset: -149 } }
+@keyframes hover-node { 0%,100% { transform: translateY(-3px) } 50% { transform: translateY(-14px) } }
+@keyframes activity { 50% { opacity: .38 } }

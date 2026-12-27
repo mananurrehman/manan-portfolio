@@ -1,3 +1,4 @@
+import Resume from "./components/Resume";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -9,17 +10,20 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 
 export default function App() {
+  if (new URLSearchParams(window.location.search).has("resume")) return <Resume />;
   return (
-    <div className="min-h-screen bg-dark-bg text-dark-text">
+    <>
       <Navbar />
-      <Hero />
-      <About />
-      <Skills />
-      <Experience />
-      <Projects />
-      <Education />
-      <Contact />
+      <main>
+        <Hero />
+        <About />
+        <Experience />
+        <Skills />
+        <Projects />
+        <Education />
+        <Contact />
+      </main>
       <Footer />
-    </div>
+    </>
   );
 }

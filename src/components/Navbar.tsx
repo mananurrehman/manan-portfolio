@@ -1,91 +1,56 @@
 import { useState, useEffect } from "react";
-import { Menu, X, Terminal } from "lucide-react";
-import { personalInfo } from "../data/portfolioData";
+import { Menu, X, ArrowUpRight } from "lucide-react";
+import mark from "../assets/mark.svg";
 
-const navLinks = [
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
-  { label: "Education", href: "#education" },
-  { label: "Contact", href: "#contact" },
-];
+const sections = ["Home", "About", "Experience", "Skills", "Projects"];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState("Home");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
+    const links = [...sections, "Contact"];
+    const update = () => {
+      const current = links.filter(label => {
+        const section = document.getElementById(label.toLowerCase());
+        return section && section.getBoundingClientRect().top <= 130;
+      });
+      const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      setActive(atBottom ? "Contact" : current[current.length - 1] ?? "Home");
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
   }, []);
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-dark-bg/90 backdrop-blur-xl border-b border-dark-border shadow-lg shadow-black/20"
-          : "bg-transparent"
-      }`}
-    >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <a href="#" className="flex items-center gap-2 group">
-            <div className="w-8 h-8 rounded-lg bg-terminal-green/10 border border-terminal-green/30 flex items-center justify-center group-hover:bg-terminal-green/20 transition-colors">
-              <Terminal size={16} className="text-terminal-green" />
-            </div>
-            <span className="font-mono text-sm font-semibold text-terminal-green">
-              {personalInfo.name.split(" ")[0].toLowerCase()}
-              <span className="text-dark-text-dim">@</span>
-              <span className="text-terminal-blue">devops</span>
-            </span>
-          </a>
-
-          {/* Desktop Links */}
-          <div className="hidden md:flex items-center gap-1">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="px-3 py-2 text-sm text-dark-text-dim hover:text-terminal-green font-mono transition-colors relative group"
-              >
-                <span className="text-terminal-green/0 group-hover:text-terminal-green/70 transition-colors">~/</span>
-                {link.label.toLowerCase()}
-              </a>
-            ))}
-          </div>
-
-          {/* Mobile Toggle */}
-          <button
-            onClick={() => setOpen(!open)}
-            className="md:hidden p-2 text-dark-text-dim hover:text-terminal-green transition-colors"
-            aria-label="Toggle menu"
-          >
-            {open ? <X size={20} /> : <Menu size={20} />}
-          </button>
-        </div>
+    <header className="navbar" onKeyDown={e => {
+      if (open && e.key === "Escape") {
+        setOpen(false);
+        document.getElementById("menu-toggle")?.focus();
+      }
+    }} onBlur={e => {
+      if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+    }}>
+      <div className="wrap nav-inner">
+        <a href="#home" className="brand" onClick={() => setOpen(false)}>
+          <img src={mark} alt="" width="34" height="34" />
+          Manan<span>.</span>
+        </a>
+        <button className="menu" id="menu-toggle" aria-label="Toggle navigation"
+          onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="navigation">
+          {open ? <X /> : <Menu />}
+        </button>
+        <nav id="navigation" className={open ? "open" : ""} aria-label="Main">
+          {sections.map(label => (
+            <a key={label} href={"#" + label.toLowerCase()} onClick={() => setOpen(false)}
+              aria-current={active === label ? "location" : undefined}>
+              {label}
+            </a>
+          ))}
+        </nav>
+        <a href="#contact" aria-current={active === "Contact" ? "location" : undefined} className="btn dark" onClick={() => setOpen(false)}>Let's talk <ArrowUpRight size={17} /></a>
       </div>
-
-      {/* Mobile Menu */}
-      {open && (
-        <div className="md:hidden bg-dark-surface/95 backdrop-blur-xl border-b border-dark-border">
-          <div className="px-4 py-3 space-y-1">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setOpen(false)}
-                className="block px-3 py-2 text-sm text-dark-text-dim hover:text-terminal-green font-mono transition-colors"
-              >
-                <span className="text-terminal-green/50">$ </span>
-                cd {link.label.toLowerCase()}
-              </a>
-            ))}
-          </div>
-        </div>
-      )}
-    </nav>
+    </header>
   );
 }
